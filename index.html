@@ -10,32 +10,32 @@
 </head>
 <body>
 
-  <header id="site-header" class="header">
-    <p><strong>Силовий Атлет</strong> — проєкт студента групи ІН-42 Бруяки Віталія Віталійовича</p>
+  <header id="site-header" class="site-header">
+    <p class="site-header__brand"><strong>Силовий Атлет</strong> — проєкт студента групи ІН-42 Бруяки Віталія Віталійовича</p>
     
-    <nav id="main-nav" class="navigation" aria-label="Основна навігація">
-      <ul>
-        <li><a href="index.html" aria-current="page">Каталог вправ</a></li>
-        <li><a href="about.html">Про проєкт</a></li>
+    <nav id="main-nav" class="site-nav" aria-label="Основна навігація">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="index.html" aria-current="page">Каталог вправ</a></li>
+        <li><a class="site-nav__link" href="about.html">Про проєкт</a></li>
       </ul>
     </nav>
   </header>
 
-  <main id="main-content" class="main-container">
+  <main id="main-content" class="page">
     <h1>Каталог тренувальних вправ</h1>
 
-    <nav aria-label="Навігація по сторінці каталогу">
-      <p><strong>На цій сторінці:</strong></p>
-      <ul>
+    <nav class="toc" aria-label="Навігація по сторінці каталогу">
+      <p class="toc__title"><strong>На цій сторінці:</strong></p>
+      <ul class="toc__list">
         <li><a href="#about-author">Про автора</a></li>
         <li><a href="#filters-section">Фільтри та пошук</a></li>
         <li><a href="#catalog-section">Список вправ</a></li>
       </ul>
     </nav>
 
-    <article id="about-author" class="author-bio">
+    <article id="about-author" class="intro">
       <h2>Про автора та концепцію</h2>
-      <img 
+      <img class="intro__image" 
         src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=400&q=80" 
         srcset="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=400&q=80 400w, https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80 800w" 
         sizes="(max-width: 600px) 100vw, 400px" 
@@ -92,11 +92,11 @@
     <section id="catalog-section" class="catalog">
       <h2>Перелік вправ у базі</h2>
       
-      <ul class="card-list">
-        <li class="card-item" id="category-legs">
-          <article id="exercise-1" class="exercise-card">
-            <h3><a href="details.html?id=1">Присідання зі штангою на плечах (Low Bar Squat)</a></h3>
-            <img 
+      <ul class="catalog__list">
+        <li class="catalog__item" id="category-legs">
+          <article id="exercise-1" class="card">
+            <h3 class="card__title"><a class="card__link" href="details.html?id=1">Присідання зі штангою на плечах (Low Bar Squat)</a></h3>
+            <img class="card__image" 
               src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=400&q=80" 
               srcset="https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=400&q=80 400w, https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=800&q=80 800w" 
               sizes="(max-width: 600px) 100vw, 400px" 
@@ -105,19 +105,19 @@
               loading="lazy" 
               width="400" 
               height="267">
-            <p><strong>Категорія (група м'язів):</strong> Ноги та сідниці</p>
-            <p><strong>Рівень складності:</strong> Високий</p>
-            <p><strong>Рекомендований обсяг:</strong> <data value="25">25 підйомів (5×5)</data></p>
-            <p><strong>Дата затвердження:</strong> <time datetime="2026-09-01">1 вересня 2026</time></p>
-            <p><strong>Тип вправи:</strong> <data value="true">Базова змагальна вправа</data></p>
-            <p><strong>Опис техніки:</strong> Гриф розташовується на задніх пучках дельтоподібних м'язів. Рух починається з відведення тазу назад зі збереженням нейтрального положення хребта до паралелі стегна з підлогою.</p>
+            <p class="card__category" data-category="legs"><strong class="visually-hidden">Категорія (група м'язів):</strong> Ноги та сідниці</p>
+            <p class="card__level card__level--advanced"><strong>Рівень складності:</strong> Високий</p>
+            <p class="card__reps"><strong>Рекомендований обсяг:</strong> <data value="25">25 підйомів (5×5)</data></p>
+            <p class="card__date"><strong>Дата затвердження:</strong> <time datetime="2026-09-01">1 вересня 2026</time></p>
+            <p class="card__type"><strong>Тип вправи:</strong> <data value="true">Базова змагальна вправа</data></p>
+            <p class="card__desc"><strong>Опис техніки:</strong> Гриф розташовується на задніх пучках дельтоподібних м'язів. Рух починається з відведення тазу назад зі збереженням нейтрального положення хребта до паралелі стегна з підлогою.</p>
           </article>
         </li>
 
-        <li class="card-item" id="category-chest">
-          <article id="exercise-2" class="exercise-card">
-            <h3><a href="details.html?id=2">Жим штанги лежачи на горизонтальній лаві (Bench Press)</a></h3>
-            <img 
+        <li class="catalog__item" id="category-chest">
+          <article id="exercise-2" class="card">
+            <h3 class="card__title"><a class="card__link" href="details.html?id=2">Жим штанги лежачи на горизонтальній лаві (Bench Press)</a></h3>
+            <img class="card__image" 
               src="https://images.unsplash.com/photo-1534368959876-26bf04f2c947?auto=format&fit=crop&w=400&q=80" 
               srcset="https://images.unsplash.com/photo-1534368959876-26bf04f2c947?auto=format&fit=crop&w=400&q=80 400w, https://images.unsplash.com/photo-1534368959876-26bf04f2c947?auto=format&fit=crop&w=800&q=80 800w" 
               sizes="(max-width: 600px) 100vw, 400px" 
@@ -126,19 +126,19 @@
               loading="lazy" 
               width="400" 
               height="267">
-            <p><strong>Категорія (група м'язів):</strong> Грудні м'язи</p>
-            <p><strong>Рівень складності:</strong> Середній</p>
-            <p><strong>Рекомендований обсяг:</strong> <data value="32">32 підйоми (4×8)</data></p>
-            <p><strong>Дата затвердження:</strong> <time datetime="2026-09-05">5 вересня 2026</time></p>
-            <p><strong>Тип вправи:</strong> <data value="true">Базова змагальна вправа</data></p>
-            <p><strong>Опис техніки:</strong> Лопатки зведені разом і опущені до тазу, стопи щільно впираються в підлогу. Штанга плавно опускається на нижню частину грудей і потужно вижимається вгору.</p>
+            <p class="card__category" data-category="chest"><strong class="visually-hidden">Категорія (група м'язів):</strong> Грудні м'язи</p>
+            <p class="card__level card__level--intermediate"><strong>Рівень складності:</strong> Середній</p>
+            <p class="card__reps"><strong>Рекомендований обсяг:</strong> <data value="32">32 підйоми (4×8)</data></p>
+            <p class="card__date"><strong>Дата затвердження:</strong> <time datetime="2026-09-05">5 вересня 2026</time></p>
+            <p class="card__type"><strong>Тип вправи:</strong> <data value="true">Базова змагальна вправа</data></p>
+            <p class="card__desc"><strong>Опис техніки:</strong> Лопатки зведені разом і опущені до тазу, стопи щільно впираються в підлогу. Штанга плавно опускається на нижню частину грудей і потужно вижимається вгору.</p>
           </article>
         </li>
 
-        <li class="card-item" id="category-back">
-          <article id="exercise-3" class="exercise-card">
-            <h3><a href="details.html?id=3">Класична станова тяга (Conventional Deadlift)</a></h3>
-            <img 
+        <li class="catalog__item" id="category-back">
+          <article id="exercise-3" class="card">
+            <h3 class="card__title"><a class="card__link" href="details.html?id=3">Класична станова тяга (Conventional Deadlift)</a></h3>
+            <img class="card__image" 
               src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=400&q=80" 
               srcset="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=400&q=80 400w, https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80 800w" 
               sizes="(max-width: 600px) 100vw, 400px" 
@@ -147,19 +147,19 @@
               loading="lazy" 
               width="400" 
               height="267">
-            <p><strong>Категорія (група м'язів):</strong> М'язи спини</p>
-            <p><strong>Рівень складності:</strong> Високий</p>
-            <p><strong>Рекомендований обсяг:</strong> <data value="15">15 підйомів (3×5)</data></p>
-            <p><strong>Дата затвердження:</strong> <time datetime="2026-09-12">12 вересня 2026</time></p>
-            <p><strong>Тип вправи:</strong> <data value="true">Базова змагальна вправа</data></p>
-            <p><strong>Опис техніки:</strong> Стопи на ширині тазу, гриф над серединою стопи. Після вибору люфту грифа виконується одночасне розгинання ніг у колінах та корпусу в кульшовому суглобі.</p>
+            <p class="card__category" data-category="back"><strong class="visually-hidden">Категорія (група м'язів):</strong> М'язи спини</p>
+            <p class="card__level card__level--advanced"><strong>Рівень складності:</strong> Високий</p>
+            <p class="card__reps"><strong>Рекомендований обсяг:</strong> <data value="15">15 підйомів (3×5)</data></p>
+            <p class="card__date"><strong>Дата затвердження:</strong> <time datetime="2026-09-12">12 вересня 2026</time></p>
+            <p class="card__type"><strong>Тип вправи:</strong> <data value="true">Базова змагальна вправа</data></p>
+            <p class="card__desc"><strong>Опис техніки:</strong> Стопи на ширині тазу, гриф над серединою стопи. Після вибору люфту грифа виконується одночасне розгинання ніг у колінах та корпусу в кульшовому суглобі.</p>
           </article>
         </li>
 
-        <li class="card-item" id="category-shoulders">
-          <article id="exercise-4" class="exercise-card">
-            <h3><a href="details.html?id=4">Армійський жим стоячи (Overhead Press)</a></h3>
-            <img 
+        <li class="catalog__item" id="category-shoulders">
+          <article id="exercise-4" class="card">
+            <h3 class="card__title"><a class="card__link" href="details.html?id=4">Армійський жим стоячи (Overhead Press)</a></h3>
+            <img class="card__image" 
               src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&w=400&q=80" 
               srcset="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&w=400&q=80 400w, https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&w=800&q=80 800w" 
               sizes="(max-width: 600px) 100vw, 400px" 
@@ -168,19 +168,19 @@
               loading="lazy" 
               width="400" 
               height="267">
-            <p><strong>Категорія (група м'язів):</strong> Плечовий пояс</p>
-            <p><strong>Рівень складності:</strong> Середній</p>
-            <p><strong>Рекомендований обсяг:</strong> <data value="40">40 підйомів (4×10)</data></p>
-            <p><strong>Дата затвердження:</strong> <time datetime="2026-09-18">18 вересня 2026</time></p>
-            <p><strong>Тип вправи:</strong> <data value="false">Допоміжна силова вправа</data></p>
-            <p><strong>Опис техніки:</strong> Виконується стоячи з напруженим пресом і сідницями. Штанга вижимається з верхньої частини грудей строго вертикально вгору з фіксацією над головою.</p>
+            <p class="card__category" data-category="shoulders"><strong class="visually-hidden">Категорія (група м'язів):</strong> Плечовий пояс</p>
+            <p class="card__level card__level--intermediate"><strong>Рівень складності:</strong> Середній</p>
+            <p class="card__reps"><strong>Рекомендований обсяг:</strong> <data value="40">40 підйомів (4×10)</data></p>
+            <p class="card__date"><strong>Дата затвердження:</strong> <time datetime="2026-09-18">18 вересня 2026</time></p>
+            <p class="card__type"><strong>Тип вправи:</strong> <data value="false">Допоміжна силова вправа</data></p>
+            <p class="card__desc"><strong>Опис техніки:</strong> Виконується стоячи з напруженим пресом і сідницями. Штанга вижимається з верхньої частини грудей строго вертикально вгору з фіксацією над головою.</p>
           </article>
         </li>
 
-        <li class="card-item">
-          <article id="exercise-5" class="exercise-card">
-            <h3><a href="details.html?id=5">Тяга штанги в нахилі до пояса (Pendlay Row)</a></h3>
-            <img 
+        <li class="catalog__item">
+          <article id="exercise-5" class="card">
+            <h3 class="card__title"><a class="card__link" href="details.html?id=5">Тяга штанги в нахилі до пояса (Pendlay Row)</a></h3>
+            <img class="card__image" 
               src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=400&q=80" 
               srcset="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=400&q=80 400w, https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=80 800w" 
               sizes="(max-width: 600px) 100vw, 400px" 
@@ -189,19 +189,19 @@
               loading="lazy" 
               width="400" 
               height="267">
-            <p><strong>Категорія (група м'язів):</strong> М'язи спини</p>
-            <p><strong>Рівень складності:</strong> Середній</p>
-            <p><strong>Рекомендований обсяг:</strong> <data value="36">36 підйомів (3×12)</data></p>
-            <p><strong>Дата затвердження:</strong> <time datetime="2026-10-02">2 жовтня 2026</time></p>
-            <p><strong>Тип вправи:</strong> <data value="false">Допоміжна силова вправа</data></p>
-            <p><strong>Опис техніки:</strong> Корпус нахилений паралельно підлозі. Кожне повторення починається з помосту потужним рухом ліктів назад до нижньої частини живота.</p>
+            <p class="card__category" data-category="back"><strong class="visually-hidden">Категорія (група м'язів):</strong> М'язи спини</p>
+            <p class="card__level card__level--intermediate"><strong>Рівень складності:</strong> Середній</p>
+            <p class="card__reps"><strong>Рекомендований обсяг:</strong> <data value="36">36 підйомів (3×12)</data></p>
+            <p class="card__date"><strong>Дата затвердження:</strong> <time datetime="2026-10-02">2 жовтня 2026</time></p>
+            <p class="card__type"><strong>Тип вправи:</strong> <data value="false">Допоміжна силова вправа</data></p>
+            <p class="card__desc"><strong>Опис техніки:</strong> Корпус нахилений паралельно підлозі. Кожне повторення починається з помосту потужним рухом ліктів назад до нижньої частини живота.</p>
           </article>
         </li>
 
-        <li class="card-item">
-          <article id="exercise-6" class="exercise-card">
-            <h3><a href="details.html?id=6">Болгарські спліт-присідання (Bulgarian Split Squat)</a></h3>
-            <img 
+        <li class="catalog__item">
+          <article id="exercise-6" class="card">
+            <h3 class="card__title"><a class="card__link" href="details.html?id=6">Болгарські спліт-присідання (Bulgarian Split Squat)</a></h3>
+            <img class="card__image" 
               src="https://images.unsplash.com/photo-1579758629938-03607ccdbaba?auto=format&fit=crop&w=400&q=80" 
               srcset="https://images.unsplash.com/photo-1579758629938-03607ccdbaba?auto=format&fit=crop&w=400&q=80 400w, https://images.unsplash.com/photo-1579758629938-03607ccdbaba?auto=format&fit=crop&w=800&q=80 800w" 
               sizes="(max-width: 600px) 100vw, 400px" 
@@ -210,39 +210,39 @@
               loading="lazy" 
               width="400" 
               height="267">
-            <p><strong>Категорія (група м'язів):</strong> Ноги та сідниці</p>
-            <p><strong>Рівень складності:</strong> Початковий</p>
-            <p><strong>Рекомендований обсяг:</strong> <data value="45">45 підйомів (3×15)</data></p>
-            <p><strong>Дата затвердження:</strong> <time datetime="2026-10-10">10 жовтня 2026</time></p>
-            <p><strong>Тип вправи:</strong> <data value="false">Унілатеральна допоміжна вправа</data></p>
-            <p><strong>Опис техніки:</strong> Підйом задньої стопи розміщується на лаві. Плавне опускання до паралелі переднього стегна з підлогою усуває м'язову асиметрію.</p>
+            <p class="card__category" data-category="legs"><strong class="visually-hidden">Категорія (група м'язів):</strong> Ноги та сідниці</p>
+            <p class="card__level card__level--beginner"><strong>Рівень складності:</strong> Початковий</p>
+            <p class="card__reps"><strong>Рекомендований обсяг:</strong> <data value="45">45 підйомів (3×15)</data></p>
+            <p class="card__date"><strong>Дата затвердження:</strong> <time datetime="2026-10-10">10 жовтня 2026</time></p>
+            <p class="card__type"><strong>Тип вправи:</strong> <data value="false">Унілатеральна допоміжна вправа</data></p>
+            <p class="card__desc"><strong>Опис техніки:</strong> Підйом задньої стопи розміщується на лаві. Плавне опускання до паралелі переднього стегна з підлогою усуває м'язову асиметрію.</p>
           </article>
         </li>
       </ul>
     </section>
   </main>
 
-  <aside id="sidebar-info" class="sidebar" aria-label="Корисні поради та ресурси">
+  <aside id="sidebar-info" class="aside-note" aria-label="Корисні поради та ресурси">
     <h2>Пам'ятка атлета</h2>
-    <blockquote cite="https://www.powerlifting.sport/">
+    <blockquote class="quote" cite="https://www.powerlifting.sport/">
       <p>«Прогресивне перевантаження та бездоганна біомеханіка руху — два фундаменти довголіття у силовому спорті.»</p>
     </blockquote>
   </aside>
 
   <footer id="contacts" class="site-footer">
-    <p><strong>Контактна інформація:</strong></p>
-    <address>
+    <p class="site-footer__title"><strong>Контактна інформація:</strong></p>
+    <address class="site-footer__address">
       Розробник: Бруяка Віталій Віталійович (група ІН-42)<br>
       Електронна пошта: <a href="mailto:bruyaka2076@gmail.com">bruyaka2076@gmail.com</a><br>
       GitHub: <a href="https://github.com/xaitex" target="_blank" rel="noopener noreferrer">github.com/xaitex</a><br>
       Сумський державний університет, м. Суми, Україна
     </address>
-    <nav aria-label="Службові посилання">
-      <ul>
-        <li><a href="admin.html">Адміністрування</a></li>
+    <nav class="site-footer__nav" aria-label="Службові посилання">
+      <ul class="site-footer__list">
+        <li><a class="site-footer__link" href="admin.html">Адміністрування</a></li>
       </ul>
     </nav>
-    <p><small>&copy; <time datetime="2026">2026</time> — Силовий Атлет. Навчальний проєкт.</small></p>
+    <p class="site-footer__copy"><small>&copy; <time datetime="2026">2026</time> — Силовий Атлет. Навчальний проєкт.</small></p>
   </footer>
 
 </body>
