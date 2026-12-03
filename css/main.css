@@ -5,7 +5,7 @@
   Порядок шарів каскаду: reset → base → components → utilities.
   Пізніший шар перемагає ранній незалежно від специфічності селекторів.
   Усі кольори, відступи й радіуси беруться з токенів на :root;
-  темна тема лише перевизначає токени (див. кінець шару base).
+  темна тема лише перевизначає токени (медіазапит prefers-color-scheme одразу після них).
 */
 @layer reset, base, components, utilities;
 
@@ -60,6 +60,32 @@
     --shadow: 0 1px 2px rgb(20 23 31 / 0.08), 0 4px 12px rgb(20 23 31 / 0.08);
     --measure: 65ch;
     --page-width: 72rem;
+  }
+
+  /* Темна тема: змінюються лише значення токенів, правила компонентів не дублюються */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: #11141b;
+      --color-surface: #1a1f29;
+      --color-surface-alt: #222834;
+      --color-text: #eef1f6;          /* 14.6:1 на surface */
+      --color-muted: #a9b1c1;         /* 7.7:1 */
+      --color-accent: #ff7a45;
+      --color-on-accent: #14171f;     /* темний текст на світлому акценті, 6.9:1 */
+      --color-link: #ff9a6b;          /* 7.9:1 */
+      --color-border: #6b7489;        /* 3.5:1 */
+      --color-focus: #7cb4ff;         /* 7.7:1 */
+      --color-error: #ff7b7b;         /* 6.6:1 */
+      --color-success: #4ade80;
+      --color-header-bg: #0a0c11;
+      --color-header-text: #eef1f6;
+      --color-header-accent: #ff8a4c;
+      --color-level-1: #4ade80;
+      --color-level-2: #fbbf24;
+      --color-level-3: #ff7b7b;
+      --color-track: #3a4252;
+      --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 12px rgb(0 0 0 / 0.35);
+    }
   }
 }
 
