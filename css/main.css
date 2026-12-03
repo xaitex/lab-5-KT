@@ -287,16 +287,15 @@
   }
 
   .site-nav__list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-s);
     padding: 0;
     margin: 0;
     list-style: none;
   }
 
-  .site-nav__list li + li {
-    margin-block-start: 0;
+  /* Пункти меню стоять у рядок як рядкові блоки; повне компонування – у ЛР6 (Flexbox) */
+  .site-nav__list li {
+    display: inline-block;
+    margin: 0 var(--space-s) 0 0;
   }
 
   /* Мінімальна ціль натискання 24×24 px (WCAG 2.5.8): внутрішні відступи */
@@ -368,16 +367,13 @@
 
   /* Хлібні крихти: роздільник виводиться псевдоелементом */
   .breadcrumbs__list {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
     padding: 0;
     list-style: none;
     font-size: 0.9375rem;
   }
 
-  .breadcrumbs__item + .breadcrumbs__item {
-    margin-block-start: 0;
+  .breadcrumbs__item {
+    display: inline;
   }
 
   .breadcrumbs__item + .breadcrumbs__item::before {
@@ -404,10 +400,6 @@
 
   /* Вступ на головній сторінці */
   .intro {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-m) var(--space-l);
-    align-items: start;
     background-color: var(--color-surface);
     border-radius: var(--radius-l);
     box-shadow: var(--shadow);
@@ -416,38 +408,37 @@
   }
 
   .intro > h2 {
-    flex-basis: 100%;
     margin-block-start: 0;
   }
 
   .intro__image {
-    flex: 0 1 20rem;
+    inline-size: 25rem;
     border-radius: var(--radius-m);
+    margin-block-end: var(--space-m);
   }
 
   .intro > p {
-    flex: 1 1 20rem;
     max-inline-size: var(--measure);
+    margin-block-end: 0;
   }
 
   /* Сітка каталогу */
+  /* Картки йдуть одна під одною; сітку карток буде побудовано в ЛР7 (Grid) */
   .catalog__list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-    gap: var(--space-l);
     padding: 0;
     list-style: none;
   }
 
+  .catalog__item {
+    max-inline-size: 40rem;
+  }
+
   .catalog__item + .catalog__item {
-    margin-block-start: 0;
+    margin-block-start: var(--space-l);
   }
 
   /* Картка вправи */
   .card {
-    display: flex;
-    flex-direction: column;
-    block-size: 100%;
     background-color: var(--color-surface);
     border-block-start: 6px solid var(--color-accent);
     border-radius: var(--radius-l);
@@ -461,7 +452,6 @@
   }
 
   .card__title {
-    order: 1;
     font-size: 1.1875rem;
   }
 
@@ -476,16 +466,14 @@
   }
 
   .card__image {
-    order: 0;
     inline-size: 100%;
-    aspect-ratio: 3 / 2;
+    block-size: 14rem;   /* обмеження висоти зображення в картці */
     object-fit: cover;
     border-radius: var(--radius-m);
     margin-block-end: var(--space-m);
   }
 
   .card > p {
-    order: 2;
     margin-block-end: var(--space-s);
     font-size: 0.9375rem;
   }
@@ -496,7 +484,7 @@
   }
 
   .card__category {
-    align-self: start;
+    inline-size: fit-content;
     background-color: var(--color-accent);
     color: var(--color-on-accent);
     border-radius: 999px;
@@ -512,16 +500,15 @@
     --level-fill-1: var(--color-track);
     --level-fill-2: var(--color-track);
     --level-fill-3: var(--color-track);
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--space-s);
     color: var(--level-color, var(--color-text));
     font-weight: 700;
   }
 
   .card__level::before {
     content: "";
+    display: inline-block;
+    vertical-align: middle;
+    margin-inline-end: var(--space-s);
     inline-size: 3rem;
     block-size: 0.625rem;
     border-radius: var(--radius-s);
@@ -584,9 +571,7 @@
 
   /* Список характеристик */
   .def-list {
-    display: grid;
-    grid-template-columns: minmax(10rem, 16rem) 1fr;
-    max-inline-size: 60rem;
+    max-inline-size: var(--measure);
     background-color: var(--color-surface);
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-m);
@@ -602,12 +587,11 @@
   .def-list__term {
     font-weight: 700;
     background-color: var(--color-surface-alt);
+    border-inline-start: 4px solid var(--color-accent);
   }
 
-  @media (width < 40rem) {
-    .def-list {
-      grid-template-columns: 1fr;
-    }
+  .def-list__desc {
+    margin: 0;
   }
 
   /* Таблиця даних */
@@ -669,9 +653,8 @@
     inset-inline-start: 0;
     inset-block-start: 0;
     inline-size: 2rem;
-    block-size: 2rem;
-    display: grid;
-    place-items: center;
+    line-height: 2rem;
+    text-align: center;
     border-radius: 50%;
     background-color: var(--color-accent);
     color: var(--color-on-accent);
@@ -704,9 +687,6 @@
   }
 
   .faq__question {
-    display: flex;
-    gap: var(--space-s);
-    align-items: baseline;
     list-style: none;
     padding: var(--space-m);
     font-weight: 700;
@@ -715,7 +695,8 @@
 
   .faq__question::before {
     content: "+";
-    flex: none;
+    display: inline-block;
+    margin-inline-end: var(--space-s);
     inline-size: 1.5rem;
     text-align: center;
     color: var(--color-accent);
@@ -805,28 +786,24 @@
 
   /* Підпис над полем, поля однакової ширини */
   .form__row {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
     margin-block-end: var(--space-m);
   }
 
   .form__row--check {
-    flex-direction: row;
-    align-items: center;
-    gap: var(--space-s);
     margin-block-end: var(--space-s);
   }
 
+  /* Підпис стає блоком і тому стоїть над полем */
   .form__label {
+    display: block;
+    margin-block-end: var(--space-xs);
     font-weight: 600;
   }
 
   .form__choice {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-s);
+    display: inline-block;
     min-block-size: 1.5rem;
+    padding-block: var(--space-xs);
     cursor: pointer;
   }
 
@@ -853,8 +830,8 @@
   .form__check {
     inline-size: 1.25rem;
     block-size: 1.25rem;
-    margin: 0;
-    flex: none;
+    margin: 0 var(--space-s) 0 0;
+    vertical-align: middle;
   }
 
   .form__range {
@@ -897,17 +874,13 @@
     font-weight: 700;
   }
 
-  .form__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-m);
+  .form__actions .button + .button {
+    margin-inline-start: var(--space-m);
   }
 
   /* Кнопки */
   .button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    display: inline-block;
     min-block-size: 2.75rem;
     padding: var(--space-s) var(--space-l);
     border: 2px solid transparent;
