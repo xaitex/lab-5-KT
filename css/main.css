@@ -109,3 +109,127 @@
     }
   }
 }
+
+/* ---------- Базові стилі елементів ---------- */
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 100%;
+    line-height: var(--line-height);
+    scroll-padding-block-start: var(--space-l);
+  }
+
+  body {
+    min-block-size: 100vh;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(1.75rem, 1.2rem + 2.5vw, 2.75rem);
+    margin-block-end: var(--space-m);
+  }
+
+  h2 {
+    font-size: clamp(1.375rem, 1.1rem + 1.2vw, 1.875rem);
+    margin-block: var(--space-l) var(--space-m);
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    margin-block-end: var(--space-s);
+  }
+
+  p,
+  ul,
+  ol,
+  dl,
+  figure,
+  blockquote,
+  table {
+    margin-block-end: var(--space-m);
+  }
+
+  ul,
+  ol {
+    padding-inline-start: var(--space-l);
+  }
+
+  li + li {
+    margin-block-start: var(--space-xs);
+  }
+
+  a {
+    color: var(--color-link);
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover {
+    text-decoration-thickness: 0.15em;
+  }
+
+  /* Видимий фокус для всіх інтерактивних елементів (лише при навігації клавіатурою) */
+  :focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  strong {
+    font-weight: 700;
+  }
+
+  mark {
+    background-color: #ffe08a;
+    color: #14171f;
+    padding-inline: 0.15em;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.95em;
+  }
+
+  abbr[title] {
+    text-decoration: underline dotted;
+    cursor: help;
+  }
+
+  figcaption {
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+    margin-block-start: var(--space-s);
+  }
+
+  /* Базовий вигляд таблиць; вирівнювання чисел задає компонент .data-table */
+  table th[scope="col"] {
+    text-align: start;
+  }
+
+  th,
+  td {
+    padding: var(--space-s) var(--space-m);
+    vertical-align: top;
+  }
+
+  caption {
+    font-weight: 700;
+    text-align: start;
+    padding-block-end: var(--space-s);
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  hr {
+    border: 0;
+    border-block-start: var(--border-width) solid var(--color-border);
+  }
+}
