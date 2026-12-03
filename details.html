@@ -137,72 +137,72 @@
       <h2 id="feedback-title">Відгук і запис на тренування</h2>
       <p>Оцініть вправу та оберіть зручний час тренування з тренером. Форма надсилається методом GET, тому відповіді видно в адресному рядку.</p>
 
-      <form id="feedback-form" action="details.html" method="get">
+      <form class="form" id="feedback-form" action="details.html" method="get">
         <input type="hidden" name="exerciseId" value="1">
 
-        <fieldset>
-          <legend>Контактні дані</legend>
+        <fieldset class="form__group">
+          <legend class="form__legend">Контактні дані</legend>
 
-          <p>
-            <label for="fb-name">Ім'я (обов'язкове)</label>
-            <input type="text" id="fb-name" name="name" required minlength="2" maxlength="60" autocomplete="name">
+          <p class="form__row">
+            <label class="form__label" for="fb-name">Ім'я (обов'язкове)</label>
+            <input class="form__control" type="text" id="fb-name" name="name" required minlength="2" maxlength="60" autocomplete="name">
           </p>
 
-          <p>
-            <label for="fb-email">Електронна пошта (обов'язкове)</label>
-            <input type="email" id="fb-email" name="email" required maxlength="100" autocomplete="email">
+          <p class="form__row">
+            <label class="form__label" for="fb-email">Електронна пошта (обов'язкове)</label>
+            <input class="form__control" type="email" id="fb-email" name="email" required maxlength="100" autocomplete="email">
           </p>
 
-          <p>
-            <label for="fb-phone">Телефон</label>
-            <input type="tel" id="fb-phone" name="phone" pattern="\+380[0-9]{9}" maxlength="13" autocomplete="tel"
+          <p class="form__row">
+            <label class="form__label" for="fb-phone">Телефон</label>
+            <input class="form__control" type="tel" id="fb-phone" name="phone" pattern="\+380[0-9]{9}" maxlength="13" autocomplete="tel"
                    aria-describedby="fb-phone-hint">
           </p>
-          <p id="fb-phone-hint">Необов'язкове. Формат: +380 і 9 цифр без пробілів, наприклад +380501112233.</p>
+          <p class="form__hint" id="fb-phone-hint">Необов'язкове. Формат: +380 і 9 цифр без пробілів, наприклад +380501112233.</p>
         </fieldset>
 
-        <fieldset>
-          <legend>Запис на тренування</legend>
+        <fieldset class="form__group">
+          <legend class="form__legend">Запис на тренування</legend>
 
-          <p>
-            <label for="fb-training-at">Дата й час тренування (обов'язкове)</label>
-            <input type="datetime-local" id="fb-training-at" name="trainingAt" required
+          <p class="form__row">
+            <label class="form__label" for="fb-training-at">Дата й час тренування (обов'язкове)</label>
+            <input class="form__control" type="datetime-local" id="fb-training-at" name="trainingAt" required
                    min="2026-12-07T08:00" max="2027-06-30T20:00" step="1800"
                    aria-describedby="fb-training-at-hint">
           </p>
-          <p id="fb-training-at-hint">З 07.12.2026 до 30.06.2027, початок кожні 30 хвилин (наприклад, 18:00 або 18:30).</p>
+          <p class="form__hint" id="fb-training-at-hint">З 07.12.2026 до 30.06.2027, початок кожні 30 хвилин (наприклад, 18:00 або 18:30).</p>
         </fieldset>
 
-        <fieldset>
-          <legend>Оцінка вправи (обов'язкове)</legend>
-          <p><label><input type="radio" name="rating" value="1" required> 1 — дуже погано</label></p>
-          <p><label><input type="radio" name="rating" value="2"> 2</label></p>
-          <p><label><input type="radio" name="rating" value="3"> 3</label></p>
-          <p><label><input type="radio" name="rating" value="4"> 4</label></p>
-          <p><label><input type="radio" name="rating" value="5"> 5 — чудово</label></p>
+        <fieldset class="form__group">
+          <legend class="form__legend">Оцінка вправи (обов'язкове)</legend>
+          <p class="form__row form__row--check"><label class="form__choice"><input class="form__check" type="radio" name="rating" value="1" required> 1 — дуже погано</label></p>
+          <p class="form__row form__row--check"><label class="form__choice"><input class="form__check" type="radio" name="rating" value="2"> 2</label></p>
+          <p class="form__row form__row--check"><label class="form__choice"><input class="form__check" type="radio" name="rating" value="3"> 3</label></p>
+          <p class="form__row form__row--check"><label class="form__choice"><input class="form__check" type="radio" name="rating" value="4"> 4</label></p>
+          <p class="form__row form__row--check"><label class="form__choice"><input class="form__check" type="radio" name="rating" value="5"> 5 — чудово</label></p>
         </fieldset>
 
-        <p>
-          <label for="fb-rpe">Відчуте навантаження (RPE)</label>
-          <input type="range" id="fb-rpe" name="rpe" min="1" max="10" step="1" value="7"
+        <p class="form__row">
+          <label class="form__label" for="fb-rpe">Відчуте навантаження (RPE)</label>
+          <input class="form__range" type="range" id="fb-rpe" name="rpe" min="1" max="10" step="1" value="7"
                  aria-describedby="fb-rpe-hint">
         </p>
-        <p id="fb-rpe-hint">Від 1 (дуже легко) до 10 (максимальне зусилля). Повзунок завжди передає число.</p>
+        <p class="form__hint" id="fb-rpe-hint">Від 1 (дуже легко) до 10 (максимальне зусилля). Повзунок завжди передає число.</p>
 
-        <p>
-          <label for="fb-comment">Коментар</label>
-          <textarea id="fb-comment" name="comment" rows="4" cols="60" minlength="10" maxlength="500"
+        <p class="form__row">
+          <label class="form__label" for="fb-comment">Коментар</label>
+          <textarea class="form__control" id="fb-comment" name="comment" rows="4" cols="60" minlength="10" maxlength="500"
                     aria-describedby="fb-comment-hint"></textarea>
         </p>
-        <p id="fb-comment-hint">Необов'язкове. Якщо пишете коментар, залиште від 10 до 500 символів.</p>
+        <p class="form__hint" id="fb-comment-hint">Необов'язкове. Якщо пишете коментар, залиште від 10 до 500 символів.</p>
 
-        <p>
-          <input type="checkbox" id="fb-consent" name="consent" value="yes" required>
-          <label for="fb-consent">Погоджуюся з правилами публікації відгуку (обов'язкове)</label>
+        <p class="form__row form__row--check">
+          <input class="form__check" type="checkbox" id="fb-consent" name="consent" value="yes" required>
+          <label class="form__choice" for="fb-consent">Погоджуюся з правилами публікації відгуку (обов'язкове)</label>
         </p>
 
-        <p>
-          <button type="submit">Надіслати відгук</button>
+        <p class="form__actions">
+          <button class="button button--primary" type="submit">Надіслати відгук</button>
         </p>
       </form>
     </section>

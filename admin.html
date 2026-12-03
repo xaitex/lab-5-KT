@@ -103,27 +103,27 @@
       <h2 id="add-form-title">Додати вправу</h2>
       <p>Поля, позначені словом «обов'язкове», потрібно заповнити. Форма надсилається методом GET, тому введені дані з'являться в адресному рядку.</p>
 
-      <form id="exercise-form" action="admin.html" method="get">
-        <fieldset>
-          <legend>Основні дані</legend>
+      <form class="form" id="exercise-form" action="admin.html" method="get">
+        <fieldset class="form__group">
+          <legend class="form__legend">Основні дані</legend>
 
-          <p>
-            <label for="add-title">Назва вправи (обов'язкове)</label>
-            <input type="text" id="add-title" name="title" required minlength="3" maxlength="80"
+          <p class="form__row">
+            <label class="form__label" for="add-title">Назва вправи (обов'язкове)</label>
+            <input class="form__control" type="text" id="add-title" name="title" required minlength="3" maxlength="80"
                    aria-describedby="add-title-hint">
           </p>
-          <p id="add-title-hint">Від 3 до 80 символів, наприклад «Румунська станова тяга».</p>
+          <p class="form__hint" id="add-title-hint">Від 3 до 80 символів, наприклад «Румунська станова тяга».</p>
 
-          <p>
-            <label for="add-code">Код вправи (обов'язкове)</label>
-            <input type="text" id="add-code" name="code" required pattern="[A-Z]{2}-[0-9]{3}" maxlength="6"
+          <p class="form__row">
+            <label class="form__label" for="add-code">Код вправи (обов'язкове)</label>
+            <input class="form__control" type="text" id="add-code" name="code" required pattern="[A-Z]{2}-[0-9]{3}" maxlength="6"
                    aria-describedby="add-code-hint">
           </p>
-          <p id="add-code-hint">Формат: дві великі латинські літери, дефіс і три цифри, наприклад SQ-001.</p>
+          <p class="form__hint" id="add-code-hint">Формат: дві великі латинські літери, дефіс і три цифри, наприклад SQ-001.</p>
 
-          <p>
-            <label for="add-category">Група м'язів (обов'язкове)</label>
-            <select id="add-category" name="category" required>
+          <p class="form__row">
+            <label class="form__label" for="add-category">Група м'язів (обов'язкове)</label>
+            <select class="form__control" id="add-category" name="category" required>
               <option value="">Оберіть групу м'язів</option>
               <option value="legs">Ноги та сідниці</option>
               <option value="chest">Грудні м'язи</option>
@@ -133,54 +133,54 @@
             </select>
           </p>
 
-          <fieldset>
-            <legend>Рівень складності (обов'язкове)</legend>
-            <p><label><input type="radio" name="difficulty" value="beginner" required> Початковий</label></p>
-            <p><label><input type="radio" name="difficulty" value="intermediate"> Середній</label></p>
-            <p><label><input type="radio" name="difficulty" value="advanced"> Високий</label></p>
+          <fieldset class="form__group">
+            <legend class="form__legend">Рівень складності (обов'язкове)</legend>
+            <p class="form__row form__row--check"><label class="form__choice"><input class="form__check" type="radio" name="difficulty" value="beginner" required> Початковий</label></p>
+            <p class="form__row form__row--check"><label class="form__choice"><input class="form__check" type="radio" name="difficulty" value="intermediate"> Середній</label></p>
+            <p class="form__row form__row--check"><label class="form__choice"><input class="form__check" type="radio" name="difficulty" value="advanced"> Високий</label></p>
           </fieldset>
 
-          <p>
-            <label for="add-reps">Обсяг повторень за тренування (обов'язкове)</label>
-            <input type="number" id="add-reps" name="reps" required min="1" max="200" step="1" inputmode="numeric"
+          <p class="form__row">
+            <label class="form__label" for="add-reps">Обсяг повторень за тренування (обов'язкове)</label>
+            <input class="form__control" type="number" id="add-reps" name="reps" required min="1" max="200" step="1" inputmode="numeric"
                    aria-describedby="add-reps-hint">
           </p>
-          <p id="add-reps-hint">Ціле число від 1 до 200: підходи × повторення, наприклад 5 × 5 = 25.</p>
+          <p class="form__hint" id="add-reps-hint">Ціле число від 1 до 200: підходи × повторення, наприклад 5 × 5 = 25.</p>
 
-          <p>
-            <label for="add-date">Дата затвердження в програмі (обов'язкове)</label>
-            <input type="date" id="add-date" name="addedAt" required min="2024-01-01" max="2027-12-31"
+          <p class="form__row">
+            <label class="form__label" for="add-date">Дата затвердження в програмі (обов'язкове)</label>
+            <input class="form__control" type="date" id="add-date" name="addedAt" required min="2024-01-01" max="2027-12-31"
                    aria-describedby="add-date-hint">
           </p>
-          <p id="add-date-hint">Дата від 01.01.2024 до 31.12.2027.</p>
+          <p class="form__hint" id="add-date-hint">Дата від 01.01.2024 до 31.12.2027.</p>
         </fieldset>
 
-        <fieldset>
-          <legend>Опис і тип вправи</legend>
+        <fieldset class="form__group">
+          <legend class="form__legend">Опис і тип вправи</legend>
 
-          <p>
-            <label for="add-image">Зображення</label>
-            <input type="file" id="add-image" name="image" accept="image/avif,image/webp,image/jpeg,image/png"
+          <p class="form__row">
+            <label class="form__label" for="add-image">Зображення</label>
+            <input class="form__control" type="file" id="add-image" name="image" accept="image/avif,image/webp,image/jpeg,image/png"
                    aria-describedby="add-image-hint">
           </p>
-          <p id="add-image-hint">Файл AVIF, WebP, JPEG або PNG. Необов'язкове поле.</p>
+          <p class="form__hint" id="add-image-hint">Файл AVIF, WebP, JPEG або PNG. Необов'язкове поле.</p>
 
-          <p>
-            <label for="add-description">Опис техніки</label>
-            <textarea id="add-description" name="description" rows="5" cols="60" minlength="20" maxlength="1000"
+          <p class="form__row">
+            <label class="form__label" for="add-description">Опис техніки</label>
+            <textarea class="form__control" id="add-description" name="description" rows="5" cols="60" minlength="20" maxlength="1000"
                       aria-describedby="add-description-hint"></textarea>
           </p>
-          <p id="add-description-hint">Необов'язкове. Якщо заповнюєте, від 20 до 1000 символів.</p>
+          <p class="form__hint" id="add-description-hint">Необов'язкове. Якщо заповнюєте, від 20 до 1000 символів.</p>
 
-          <p>
-            <input type="checkbox" id="add-is-base" name="isBase" value="true">
-            <label for="add-is-base">Базова змагальна вправа</label>
+          <p class="form__row form__row--check">
+            <input class="form__check" type="checkbox" id="add-is-base" name="isBase" value="true">
+            <label class="form__choice" for="add-is-base">Базова змагальна вправа</label>
           </p>
         </fieldset>
 
-        <p>
-          <button type="submit">Додати</button>
-          <button type="reset">Очистити</button>
+        <p class="form__actions">
+          <button class="button button--primary" type="submit">Додати</button>
+          <button class="button button--secondary" type="reset">Очистити</button>
         </p>
       </form>
     </section>

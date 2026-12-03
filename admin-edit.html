@@ -35,29 +35,29 @@
       Як і сторінка адміністрування, ця форма — навчальна імітація: без сервера зміни ніде не зберігаються.
     </p>
 
-    <form id="exercise-edit-form" action="admin-edit.html" method="get">
+    <form class="form" id="exercise-edit-form" action="admin-edit.html" method="get">
       <input type="hidden" name="id" value="1">
 
-      <fieldset>
-        <legend>Основні дані</legend>
+      <fieldset class="form__group">
+        <legend class="form__legend">Основні дані</legend>
 
-        <p>
-          <label for="edit-title">Назва вправи (обов'язкове)</label>
-          <input type="text" id="edit-title" name="title" required minlength="3" maxlength="80"
+        <p class="form__row">
+          <label class="form__label" for="edit-title">Назва вправи (обов'язкове)</label>
+          <input class="form__control" type="text" id="edit-title" name="title" required minlength="3" maxlength="80"
                  value="Присідання зі штангою на плечах (Low Bar Squat)" aria-describedby="edit-title-hint">
         </p>
-        <p id="edit-title-hint">Від 3 до 80 символів.</p>
+        <p class="form__hint" id="edit-title-hint">Від 3 до 80 символів.</p>
 
-        <p>
-          <label for="edit-code">Код вправи (обов'язкове)</label>
-          <input type="text" id="edit-code" name="code" required pattern="[A-Z]{2}-[0-9]{3}" maxlength="6"
+        <p class="form__row">
+          <label class="form__label" for="edit-code">Код вправи (обов'язкове)</label>
+          <input class="form__control" type="text" id="edit-code" name="code" required pattern="[A-Z]{2}-[0-9]{3}" maxlength="6"
                  value="SQ-001" aria-describedby="edit-code-hint">
         </p>
-        <p id="edit-code-hint">Формат: дві великі латинські літери, дефіс і три цифри, наприклад SQ-001.</p>
+        <p class="form__hint" id="edit-code-hint">Формат: дві великі латинські літери, дефіс і три цифри, наприклад SQ-001.</p>
 
-        <p>
-          <label for="edit-category">Група м'язів (обов'язкове)</label>
-          <select id="edit-category" name="category" required>
+        <p class="form__row">
+          <label class="form__label" for="edit-category">Група м'язів (обов'язкове)</label>
+          <select class="form__control" id="edit-category" name="category" required>
             <option value="">Оберіть групу м'язів</option>
             <option value="legs" selected>Ноги та сідниці</option>
             <option value="chest">Грудні м'язи</option>
@@ -67,54 +67,54 @@
           </select>
         </p>
 
-        <fieldset>
-          <legend>Рівень складності (обов'язкове)</legend>
-          <p><label><input type="radio" name="difficulty" value="beginner" required> Початковий</label></p>
-          <p><label><input type="radio" name="difficulty" value="intermediate"> Середній</label></p>
-          <p><label><input type="radio" name="difficulty" value="advanced" checked> Високий</label></p>
+        <fieldset class="form__group">
+          <legend class="form__legend">Рівень складності (обов'язкове)</legend>
+          <p class="form__row form__row--check"><label class="form__choice"><input class="form__check" type="radio" name="difficulty" value="beginner" required> Початковий</label></p>
+          <p class="form__row form__row--check"><label class="form__choice"><input class="form__check" type="radio" name="difficulty" value="intermediate"> Середній</label></p>
+          <p class="form__row form__row--check"><label class="form__choice"><input class="form__check" type="radio" name="difficulty" value="advanced" checked> Високий</label></p>
         </fieldset>
 
-        <p>
-          <label for="edit-reps">Обсяг повторень за тренування (обов'язкове)</label>
-          <input type="number" id="edit-reps" name="reps" required min="1" max="200" step="1" inputmode="numeric"
+        <p class="form__row">
+          <label class="form__label" for="edit-reps">Обсяг повторень за тренування (обов'язкове)</label>
+          <input class="form__control" type="number" id="edit-reps" name="reps" required min="1" max="200" step="1" inputmode="numeric"
                  value="25" aria-describedby="edit-reps-hint">
         </p>
-        <p id="edit-reps-hint">Ціле число від 1 до 200: підходи × повторення, наприклад 5 × 5 = 25.</p>
+        <p class="form__hint" id="edit-reps-hint">Ціле число від 1 до 200: підходи × повторення, наприклад 5 × 5 = 25.</p>
 
-        <p>
-          <label for="edit-date">Дата затвердження в програмі (обов'язкове)</label>
-          <input type="date" id="edit-date" name="addedAt" required min="2024-01-01" max="2027-12-31"
+        <p class="form__row">
+          <label class="form__label" for="edit-date">Дата затвердження в програмі (обов'язкове)</label>
+          <input class="form__control" type="date" id="edit-date" name="addedAt" required min="2024-01-01" max="2027-12-31"
                  value="2026-09-01" aria-describedby="edit-date-hint">
         </p>
-        <p id="edit-date-hint">Дата від 01.01.2024 до 31.12.2027.</p>
+        <p class="form__hint" id="edit-date-hint">Дата від 01.01.2024 до 31.12.2027.</p>
       </fieldset>
 
-      <fieldset>
-        <legend>Опис і тип вправи</legend>
+      <fieldset class="form__group">
+        <legend class="form__legend">Опис і тип вправи</legend>
 
-        <p>
-          <label for="edit-image">Нове зображення</label>
-          <input type="file" id="edit-image" name="image" accept="image/avif,image/webp,image/jpeg,image/png"
+        <p class="form__row">
+          <label class="form__label" for="edit-image">Нове зображення</label>
+          <input class="form__control" type="file" id="edit-image" name="image" accept="image/avif,image/webp,image/jpeg,image/png"
                  aria-describedby="edit-image-hint">
         </p>
-        <p id="edit-image-hint">Значення поля файлу не можна заповнити наперед. Залиште порожнім, щоб зберегти поточне зображення. Формати: AVIF, WebP, JPEG або PNG.</p>
+        <p class="form__hint" id="edit-image-hint">Значення поля файлу не можна заповнити наперед. Залиште порожнім, щоб зберегти поточне зображення. Формати: AVIF, WebP, JPEG або PNG.</p>
 
-        <p>
-          <label for="edit-description">Опис техніки</label>
-          <textarea id="edit-description" name="description" rows="5" cols="60" minlength="20" maxlength="1000"
+        <p class="form__row">
+          <label class="form__label" for="edit-description">Опис техніки</label>
+          <textarea class="form__control" id="edit-description" name="description" rows="5" cols="60" minlength="20" maxlength="1000"
                     aria-describedby="edit-description-hint">Гриф розташовується на задніх пучках дельтоподібних м'язів. Рух починається з відведення тазу назад зі збереженням нейтрального положення хребта до паралелі стегна з підлогою.</textarea>
         </p>
-        <p id="edit-description-hint">Від 20 до 1000 символів.</p>
+        <p class="form__hint" id="edit-description-hint">Від 20 до 1000 символів.</p>
 
-        <p>
-          <input type="checkbox" id="edit-is-base" name="isBase" value="true" checked>
-          <label for="edit-is-base">Базова змагальна вправа</label>
+        <p class="form__row form__row--check">
+          <input class="form__check" type="checkbox" id="edit-is-base" name="isBase" value="true" checked>
+          <label class="form__choice" for="edit-is-base">Базова змагальна вправа</label>
         </p>
       </fieldset>
 
-      <p>
-        <button type="submit">Зберегти зміни</button>
-        <button type="reset">Скасувати зміни</button>
+      <p class="form__actions">
+        <button class="button button--primary" type="submit">Зберегти зміни</button>
+        <button class="button button--secondary" type="reset">Скасувати зміни</button>
       </p>
     </form>
 

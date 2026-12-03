@@ -749,6 +749,184 @@
   }
 }
 
+/* ---------- Форми (той самий шар components, блок відкрито повторно) ---------- */
+@layer components {
+  .form {
+    max-inline-size: 42rem;
+    accent-color: var(--color-accent);   /* радіокнопки, прапорці, повзунок */
+  }
+
+  .form__group {
+    background-color: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-m);
+    padding: var(--space-m) var(--space-l) var(--space-s);
+    margin: 0 0 var(--space-l);
+    min-inline-size: 0;
+  }
+
+  /* Вкладена група (радіокнопки рівня) без власного фону */
+  .form__group .form__group {
+    background-color: transparent;
+    padding: var(--space-s) var(--space-m);
+    margin-block-end: var(--space-m);
+  }
+
+  .form__legend {
+    padding-inline: var(--space-s);
+    font-weight: 700;
+    font-size: 1.0625rem;
+  }
+
+  /* Підпис над полем, поля однакової ширини */
+  .form__row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    margin-block-end: var(--space-m);
+  }
+
+  .form__row--check {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-s);
+    margin-block-end: var(--space-s);
+  }
+
+  .form__label {
+    font-weight: 600;
+  }
+
+  .form__choice {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-s);
+    min-block-size: 1.5rem;
+    cursor: pointer;
+  }
+
+  .form__control {
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding: var(--space-s) var(--space-m);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border: 2px solid var(--color-border);   /* межа 3.8:1 до фону (≥ 3:1) */
+    border-radius: var(--radius-s);
+  }
+
+  textarea.form__control {
+    resize: vertical;
+    min-block-size: 7rem;
+  }
+
+  .form__control::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+  }
+
+  .form__check {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin: 0;
+    flex: none;
+  }
+
+  .form__range {
+    inline-size: 100%;
+    max-inline-size: 24rem;
+  }
+
+  /* Підказка під полем: другорядний колір, менший кегль */
+  .form__hint {
+    margin-block: calc(var(--space-s) * -1) var(--space-m);
+    color: var(--color-muted);
+    font-size: 0.875rem;
+  }
+
+  .form__control:hover {
+    border-color: var(--color-text);
+  }
+
+  /* Фокус: кільце фокусу + колір межі */
+  .form__control:focus-visible,
+  .form__check:focus-visible,
+  .form__range:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+    border-color: var(--color-focus);
+  }
+
+  /* Помилка показується лише після взаємодії користувача.
+     Не тільки колір: товща ліва межа й текстова позначка біля підпису */
+  .form__control:user-invalid {
+    border-color: var(--color-error);
+    border-inline-start-width: 8px;
+  }
+
+  .form__row:has(.form__control:user-invalid) .form__label::after,
+  .form__group:has(.form__check:user-invalid) > .form__legend::after,
+  .form__row--check:has(.form__check:user-invalid) .form__choice::after {
+    content: " ⚠ перевірте значення";
+    color: var(--color-error);
+    font-weight: 700;
+  }
+
+  .form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+  }
+
+  /* Кнопки */
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 2.75rem;
+    padding: var(--space-s) var(--space-l);
+    border: 2px solid transparent;
+    border-radius: var(--radius-m);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .button:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  .button--primary {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .button--primary:hover {
+    background-color: var(--color-link);
+    border-color: var(--color-link);
+  }
+
+  .button--secondary {
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+    color: var(--color-text);
+  }
+
+  .button--secondary:hover {
+    border-color: var(--color-text);
+  }
+
+  .button:active {
+    transform: translateY(1px);
+  }
+
+  /* Кнопки фільтра каталогу стоять у рядок */
+  .filters .button + .button {
+    margin-inline-start: var(--space-s);
+  }
+}
+
 /* ---------- Утиліти ---------- */
 @layer utilities {
   /* Текст доступний для читачів екрана, але прихований візуально */
